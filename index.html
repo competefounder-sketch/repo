@@ -3,78 +3,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eduardo Calvanese — Il quaderno</title>
-<meta name="theme-color" content="#f7a872">
+<meta name="theme-color" content="#ffba86">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Eduardo Calvanese, psicologo del lavoro. Colloqui individuali a Milano e online.">
+<meta name="description" content="Eduardo Calvanese, psicologo del lavoro e psicoterapeuta. Colloqui individuali a Milano e online per chi fatica a staccare dal lavoro.">
 <link rel="icon" type="image/svg+xml" href="assets/sole.svg">
 <link rel="preload" href="assets/inter-400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/appunti-ink.webp" as="image">
 <link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="quaderno.css">
-<script defer src="quaderno.js"></script>
+<script>if(new URLSearchParams(location.search).has('verticale'))document.documentElement.classList.add('verticale')</script>
+<link rel="stylesheet" href="quaderno.css?v=15">
+<script defer src="quaderno.js?v=15"></script>
 <link rel="preload" href="assets/neretto.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/caveat-400Regular.woff" as="font" type="font/woff" crossorigin>
 </head>
-<body id="inizio"><div class="ring" aria-hidden="true"></div><main data-part="home">
-<template id="index"><header class="tabs">
-<a class="home" href="#inizio" aria-label="Torna alla copertina"><svg viewBox="0 0 36 28" width="31" height="25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M18 6Q10 1 2 3L2 23Q12 21 18 26Q25 21 34 23L34 3Q25 1 18 6L18 26"/><path d="M6 9Q10 8 14 11M6 14Q10 13 14 16M22 11Q26 8 30 9M22 16Q26 13 30 14"/></svg><span>Eduardo Calvanese</span></a>
-<a class="write" href="https://www.linkedin.com/in/eduardo-calvanese/" target="_blank" rel="noopener noreferrer">Parliamone</a>
-<div class="menu-slot"><button type="button" class="menu-trigger" aria-controls="menu-links" aria-expanded="false"><span>Menu</span><svg viewBox="0 0 34 22" width="30" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.35"><path d="M2 5Q15 3 32 4M3 16Q18 14 31 16"/><path d="M8 2Q17 11 26 20M26 2Q17 12 8 20"/></svg></button></div>
-</header></template><section class="cover grid" aria-label="Copertina">
-
-<div class="menu-slot"><button type="button" class="menu-trigger" aria-controls="menu-links" aria-expanded="false"><span>Menu</span><svg viewBox="0 0 34 22" width="30" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.35"><path d="M2 5Q15 3 32 4M3 16Q18 14 31 16"/><path d="M8 2Q17 11 26 20M26 2Q17 12 8 20"/></svg></button></div>
-<div class="paper">
-<div class="center">
-<p class="prof">Psicologo del lavoro</p>
-<h1>Eduardo<br><span>Calvanese<svg aria-hidden="true" viewBox="0 0 552 39" preserveAspectRatio="none" fill="none">
+<body id="inizio">
+<div class="quaderno">
+<div class="ring" aria-hidden="true"></div>
+<header class="barra">
+  <div class="top">
+    <a class="firma" href="#inizio" aria-label="Eduardo Calvanese, torna all’inizio"><svg viewBox="0 0 36 28" width="31" height="25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M18 6Q10 1 2 3L2 23Q12 21 18 26Q25 21 34 23L34 3Q25 1 18 6L18 26"/><path d="M6 9Q10 8 14 11M6 14Q10 13 14 16M22 11Q26 8 30 9M22 16Q26 13 30 14"/></svg><span>Eduardo Calvanese<small>Psicologo del lavoro e psicoterapeuta</small></span></a>
+    <a class="pulsante invia rapido" href="#colloqui"><svg viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3C8 2 2 7 2 14q0 7 7 9l-2 5 8-4q15 0 15-11Q30 2 16 3Z"/><path d="M10 14h.2M16 13.5h.2M22 13h.2" stroke-width="2.8"/></svg><span>Parliamone</span></a>
+    <button type="button" class="pulsante menu-trigger" aria-controls="menu-links" aria-expanded="false"><span>Menu</span><svg viewBox="0 0 34 22" width="30" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.35"><path d="M2 5Q15 3 32 4M3 16Q18 14 31 16"/><path d="M8 2Q17 11 26 20M26 2Q17 12 8 20"/></svg></button>
+  </div>
+  <nav id="menu-links" aria-label="Sezioni del quaderno" hidden>
+    <a class="draw" href="#come-lavoro"><span>Come lavoro</span><svg class="art a1" viewBox="0 0 385 385" width="385" height="385" aria-hidden="true" focusable="false"><path fill="#fff0d0" d="M136 112L177 96L196 111L218 97L248 100L251 127L227 128L221 160L164 161L156 130L140 130Z"/><path class="spark" fill="none" stroke="#fff4dd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M292 160q10-2 17-11m-16-5 8-12m-27 4 2-12"/><image x="-385" y="0" width="770" height="770" href="assets/doodles-ink.webp"/></svg></a>
+    <a class="draw" href="#chi-sono"><span>Chi sono</span><svg class="art a0" viewBox="0 0 385 385" width="385" height="385" aria-hidden="true" focusable="false"><path fill="#fff0d0" d="M155 145Q177 125 205 148Q228 172 270 194L243 210Q286 283 265 287L252 295L205 297L188 347L93 347L128 282Q103 283 103 252Q110 218 151 229L144 185Z"/><path class="spark" fill="none" stroke="#fff4dd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M305 132l8 13 13-9-9 13 11 8-14-4-7 12 3-14-13-7 14 2z"/><image x="0" y="0" width="770" height="770" href="assets/doodles-ink.webp"/></svg></a>
+    <a class="draw" href="#formazione"><span>Formazione</span><svg class="art a3" viewBox="0 0 385 385" width="385" height="385" aria-hidden="true" focusable="false"><path fill="#fff0d0" d="M192 85C155 89 178 38 209 47C211 25 239 14 249 33C264 10 293 29 289 51C350 38 321 102 280 83C274 108 245 92 245 86Q222 108 213 85Z"/><path class="spark" fill="none" stroke="#fff4dd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M75 91l-4-15M57 99 40 90m59-4 9-13"/><image x="-385" y="-385" width="770" height="770" href="assets/doodles-ink.webp"/></svg></a>
+    <a class="draw" href="#colloqui"><span>I colloqui</span><svg class="art a2" viewBox="0 0 385 385" width="385" height="385" aria-hidden="true" focusable="false"><path fill="#fff0d0" d="M20 337Q4 295 60 196L80 195Q103 214 107 260L115 281Q129 312 79 294L44 313ZM280 291L306 214Q320 210 337 242L359 310L359 323Q333 312 299 289Z"/><path class="spark" fill="none" stroke="#fff4dd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M37 69l4 14 15 1-13 6 2 15-8-12-15 5 11-11-8-11 13 6z"/><image x="0" y="-385" width="770" height="770" href="assets/doodles-ink.webp"/></svg></a>
+  </nav>
+</header>
+<main>
+<section class="cover grid" aria-labelledby="titolo">
+  <div class="center">
+    <div class="pensieri" aria-hidden="true"><svg class="art a0" viewBox="0 0 385 385" width="385" height="385" aria-hidden="true" focusable="false"><path fill="#fff0d0" d="M155 145Q177 125 205 148Q228 172 270 194L243 210Q286 283 265 287L252 295L205 297L188 347L93 347L128 282Q103 283 103 252Q110 218 151 229L144 185Z"/><path class="spark" fill="none" stroke="#fff4dd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M305 132l8 13 13-9-9 13 11 8-14-4-7 12 3-14-13-7 14 2z"/><image x="0" y="0" width="770" height="770" href="assets/doodles-ink.webp"/></svg></div>
+    <p class="prof">Colloqui a Milano e online</p>
+    <h1 id="titolo">Il lavoro finisce.<br>I pensieri <span>no.<svg aria-hidden="true" viewBox="0 0 552 39" preserveAspectRatio="none" fill="none">
 <path d="M6 32Q199 -10 546 19Q330 6 158 34" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></h1>
-<p class="milano">Colloqui a Milano e online</p>
-<a href="https://www.linkedin.com/in/eduardo-calvanese/" class="contact" target="_blank" rel="noopener noreferrer" aria-label="Parliamone su LinkedIn, si apre in una nuova scheda"><svg viewBox="0 0 28 26" width="24" height="23" aria-hidden="true"><path fill="currentColor" d="M13.5 2C6 2 1 6.4 1 12.2c0 3.5 1.8 6.1 5.2 8L4.9 25l6.4-3c9.1 1 15.4-3.3 15.5-10C27 6.2 20.8 2 13.5 2Z"/><g fill="#24201b"><circle cx="8.3" cy="12.2" r="1.23"/><circle cx="14" cy="12.2" r="1.23"/><circle cx="19.7" cy="12.2" r="1.23"/></g></svg><span>Parliamone</span></a>
-</div>
-</div>
-<a class="read" href="#chi-sono">Sfoglia<svg viewBox="0 0 94 32" width="86" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75"><path d="M3 20Q32 11 89 16M74 3Q84 11 91 16Q80 21 73 29"/></svg></a></section><section class="bio chapter" id="chi-sono">
-<div class="layout">
-<figure class="camera">
+    <p class="promessa">Ti aiuto a staccare dal lavoro e a dire di no senza sentirti in colpa.</p>
+    <a class="pulsante invia" href="#colloqui"><svg viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3C8 2 2 7 2 14q0 7 7 9l-2 5 8-4q15 0 15-11Q30 2 16 3Z"/><path d="M10 14h.2M16 13.5h.2M22 13h.2" stroke-width="2.8"/></svg><span>Chiedi un colloquio</span></a>
+  </div>
+  <a class="scorri" href="#come-lavoro"><span>Scorri</span><svg width="26" height="44" viewBox="0 0 26 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M13 1Q10 19 14 42 M2 30Q12 39 14 42Q17 35 24 28"/></svg></a>
+</section>
+<section class="method chapter" id="come-lavoro" aria-labelledby="titolo-aiuto">
+ <div class="layout">
+  <div class="text">
+   <p class="tag">Come lavoro</p>
+   <h2 id="titolo-aiuto">Ti <span class="marker">riconosci?</span></h2>
+   <div class="questions">
+   <details name="spunti" open><summary>«Continuo a ripensarci.»<span class="cross" aria-hidden="true"></span></summary>
+    <div class="answer"><div class="mobile-pic"><svg class="art a5" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="-365" y="0" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div><p><strong>Cosa avresti voluto dire in quella riunione?</strong> Ripartiamo dal momento in cui hai scelto di tacere. Possiamo capire cosa ti ha frenato e provare a dare voce alla tua idea, anche se qualcuno potrebbe non essere d’accordo.</p></div>
+   </details>
+   <details name="spunti"><summary>«Alla fine dico sempre di sì.»<span class="cross" aria-hidden="true"></span></summary>
+    <div class="answer"><div class="mobile-pic"><svg class="art a6" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="0" y="-365" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div><p><strong>Che cosa rischi se dici di no?</strong> Forse temi di deludere un collega o di sembrare poco disponibile. Partiamo dall’ultima richiesta che hai accettato controvoglia e cerchiamo una risposta che tenga conto anche del tuo tempo.</p></div>
+   </details>
+   <details name="spunti"><summary>«Vorrei cambiare, ma ho paura.»<span class="cross" aria-hidden="true"></span></summary>
+    <div class="answer"><div class="mobile-pic"><svg class="art a7" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="-365" y="-365" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div><p><strong>Che cosa vorresti davvero lasciare?</strong> Può essere il ruolo, il rapporto con un responsabile o il ritmo delle giornate. Distinguere cosa ti pesa da ciò che vuoi tenere ti aiuta a valutare quale passo fare.</p></div>
+   </details>
+   </div>
+   <a class="laccio" href="#colloqui">Ne parliamo insieme?</a>
+  </div>
+  <figure class="vignette" aria-hidden="true"><div data-scene="0" class="active"><svg class="art a5" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="-365" y="0" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div><div data-scene="1" ><svg class="art a6" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="0" y="-365" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div><div data-scene="2" ><svg class="art a7" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="-365" y="-365" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div></figure>
+ </div>
+</section>
+<section class="bio chapter grid" id="chi-sono" aria-labelledby="titolo-bio">
+ <div class="layout">
+  <figure class="camera">
 <div class="snapshot"><img src="assets/eduardo.png" alt="Ritratto di Eduardo Calvanese" width="150" height="150" decoding="async"><span>Eduardo</span></div>
 <svg class="art a4" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="0" y="0" width="730" height="730" href="assets/appunti-ink.webp"/></svg>
 <svg class="flash" viewBox="0 0 100 100" aria-hidden="true"><path d="M28 34L12 12M39 23L36 1M15 46L1 41" fill="none" stroke="#d6632b" stroke-linecap="round" stroke-width="3"/></svg></figure>
-<div class="text">
-<h2 class="tag">Chi sono</h2>
-<h3>Prima facevo<br> il <span class="marker">fotografo.</span></h3>
-<p><em>«Qui non sembro io.»</em> Ti è mai capitato di dirlo guardando una tua fotografia?</p>
-<p>Oggi sono psicologo del lavoro. Anche nei colloqui mi interessa esplorare la distanza tra l’idea che hai di te e quella che gli altri ti restituiscono.</p>
-<p>Ho un dottorato in psicologia del lavoro e delle organizzazioni e una formazione in psicoterapia adleriana. Con <a class="line" href="https://www.izidoo.it/chi-siamo/" rel="noopener noreferrer" target="_blank">Izidoo</a> mi occupo anche di formazione in azienda.</p>
-<a class="study-link" href="studi-quaderno.html"><svg viewBox="0 0 36 28" width="31" height="25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M18 6Q10 1 2 3L2 23Q12 21 18 26Q25 21 34 23L34 3Q25 1 18 6L18 26"/><path d="M6 9Q10 8 14 11M6 14Q10 13 14 16M22 11Q26 8 30 9M22 16Q26 13 30 14"/></svg>Il mio percorso di studi</a>
-</div></div></section><section id="come-lavoro" class="method chapter">
-<div class="layout">
-<div class="text"><h2 class="tag">Come lavoro</h2>
-<h3>Da una frase a<br> una <span class="marker">domanda.</span></h3>
-<div class="questions"><details name="spunti" open><summary>«Non mi sento all’altezza.»<span class="cross" aria-hidden="true"></span></summary>
-<div class="answer"><div class="mobile-pic"><svg class="art a5" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="-365" y="0" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div><p><strong>Chi ha deciso dove mettere l’asticella?</strong> Partiamo da quello che ti viene chiesto e dal tempo che hai per farlo. Che cosa ti aspetteresti da un collega nelle tue stesse condizioni?</p></div></details><details name="spunti" ><summary>«Finisco sempre per dire di sì.»<span class="cross" aria-hidden="true"></span></summary>
-<div class="answer"><div class="mobile-pic"><svg class="art a6" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="0" y="-365" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div><p><strong>Che cosa ti ha permesso di fare, finora, quel sì?</strong> Forse ti ha aiutato a sentirti parte del gruppo o a evitare un conflitto. Guardiamo insieme quando ha iniziato a pesarti e in quali situazioni vorresti rispondere diversamente.</p></div></details><details name="spunti" ><summary>«E se poi me ne pento?»<span class="cross" aria-hidden="true"></span></summary>
-<div class="answer"><div class="mobile-pic"><svg class="art a7" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="-365" y="-365" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div><p><strong>Quali parti di questa scelta puoi ancora cambiare?</strong> Possiamo distinguere quello che sai già da ciò che immagini possa accadere. Poi cerchiamo un primo passo che ti permetta di capire qualcosa in più, lasciando a te la decisione.</p></div></details></div>
+  <div class="text">
+   <p class="tag">Chi sono</p>
+   <h2 id="titolo-bio">Da fotografo a <span class="marker">psicoterapeuta.</span></h2>
+   <p>«Qui non sembro io.» Ti è mai capitato di dirlo guardando una tua foto?</p>
+   <p>Sono <strong>Eduardo Calvanese</strong>, psicologo del lavoro e psicoterapeuta. Ho dedicato la mia tesi di specializzazione all’uso delle fotografie in terapia.</p>
+   <p>Magari in ufficio ti vedono come la persona che tiene insieme tutto. Nei colloqui possiamo capire quanto ti costa quel ruolo e cosa vorresti per te.</p>
+   <a class="pulsante invia" href="#colloqui"><svg viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3C8 2 2 7 2 14q0 7 7 9l-2 5 8-4q15 0 15-11Q30 2 16 3Z"/><path d="M10 14h.2M16 13.5h.2M22 13h.2" stroke-width="2.8"/></svg><span>Chiedi un colloquio</span></a>
+  </div>
+ </div>
+</section>
+<section class="studi chapter grid" id="formazione" aria-labelledby="titolo-studi">
+ <div class="layout">
+  <div class="text">
+   <p class="tag">Formazione</p>
+   <h2 id="titolo-studi">Conosco il lavoro <span class="marker">da vicino.</span></h2>
+   <p>Durante il dottorato ho studiato come il coworking possa aiutare a separare lavoro e vita privata. Oggi, con Izidoo, mi occupo anche di formazione in azienda.</p>
+   <p>Se mi racconti di un conflitto con un collega, guardiamo anche a chi prende le decisioni e a come vi dividete il lavoro.</p>
+  </div>
+  <ol aria-label="Formazione di Eduardo Calvanese"><li id="tappa-2"><span class="when">2011–2014</span><span class="degree">Laurea triennale in psicologia<small>Università Cattolica di Milano</small></span></li>
+   <li id="tappa-3"><span class="when">2014–2017</span><span class="degree">Laurea magistrale in psicologia per le organizzazioni e il marketing<small>Università Cattolica di Milano</small></span></li>
+   <li id="tappa-5"><span class="when">2016</span><span class="degree">Gestione delle risorse umane<small>University of Bradford</small></span></li>
+   <li id="tappa-6"><span class="when">2016–2017</span><span class="degree">Gestione di progetti nel non profit<small>ALTIS, Università Cattolica</small></span></li>
+   <li id="tappa-9"><span class="when">2019–2023</span><span class="degree">Dottorato in psicologia del lavoro e delle organizzazioni<small>Università Cattolica di Milano</small></span></li>
+   <li id="tappa-10"><span class="when">2023–2026</span><span class="degree">Scuola di psicoterapia adleriana<small>CRIFU</small></span></li></ol>
+ </div>
+</section>
+<section id="colloqui" class="talk chapter" aria-labelledby="titolo-colloqui">
+ <div class="layout">
+  <div class="conversation"><svg class="art a2" viewBox="0 0 385 385" width="385" height="385" aria-hidden="true" focusable="false"><path fill="#fff0d0" d="M20 337Q4 295 60 196L80 195Q103 214 107 260L115 281Q129 312 79 294L44 313ZM280 291L306 214Q320 210 337 242L359 310L359 323Q333 312 299 289Z"/><path class="spark" fill="none" stroke="#fff4dd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M37 69l4 14 15 1-13 6 2 15-8-12-15 5 11-11-8-11 13 6z"/><image x="0" y="-385" width="770" height="770" href="assets/doodles-ink.webp"/></svg></div>
+  <div class="text">
+   <p class="tag">Il primo colloquio</p>
+   <h2 id="titolo-colloqui">Da dove <span class="marker">iniziamo?</span></h2>
+   <p>Partiamo da un episodio che ti è rimasto in mente. Cerchiamo di capire cosa vorresti cambiare e decidiamo insieme se rivederci.</p>
+   <div class="modes" role="group" aria-label="Dove preferisci incontrarci?">
+    <button type="button" aria-controls="milano" aria-pressed="true">A Milano</button>
+    <button type="button" aria-controls="online" aria-pressed="false">Online</button>
+   </div>
+   <div class="dove" aria-live="polite">
+    <p id="milano">Via Alessandro Tadino 60, Milano.</p>
+    <p id="online" hidden>In videochiamata, da un posto tranquillo.</p>
+   </div>
+   <p class="istruzioni">Puoi scrivermi così</p>
+   <div class="esempio">
+    <p id="messaggio">Buongiorno Eduardo, vorrei fissare un primo colloquio a Milano. Quando sarebbe disponibile?</p>
+    <button type="button" id="copia" aria-label="Copia il messaggio"><svg width="25" height="25" viewBox="0 0 30 30" stroke-width="1.85" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 9L24 8 25 26Q19 27 9 27ZM4 21Q3 14 4 4L20 3 20 5"/></svg><span>Copia</span></button>
+   </div>
+   <a href="https://www.linkedin.com/in/eduardo-calvanese/" class="pulsante invia" target="_blank" rel="noopener noreferrer" aria-label="Scrivimi su LinkedIn, si apre in una nuova scheda"><svg viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3C8 2 2 7 2 14q0 7 7 9l-2 5 8-4q15 0 15-11Q30 2 16 3Z"/><path d="M10 14h.2M16 13.5h.2M22 13h.2" stroke-width="2.8"/></svg><span>Scrivimi su LinkedIn</span></a>
+   <p class="nota" id="feedback" aria-live="polite">Sul mio profilo scegli «Messaggio».</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer><span>Eduardo Calvanese</span><a class="laccio" href="#inizio">Torna all’inizio</a></footer>
 </div>
-<figure class="vignette" aria-hidden="true">
-<div data-scene="0"><svg class="art a5" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="-365" y="0" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div><div data-scene="1"><svg class="art a6" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="0" y="-365" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div><div data-scene="2"><svg class="art a7" viewBox="0 0 365 365" width="365" height="365" aria-hidden="true" focusable="false"><image x="-365" y="-365" width="730" height="730" href="assets/appunti-ink.webp"/></svg></div>
-</figure></div></section><section id="colloqui" class="talk chapter">
-<div class="layout">
-<div class="conversation"><svg class="art a2" viewBox="0 0 385 385" width="385" height="385" aria-hidden="true" focusable="false"><path fill="#fff0d0" d="M20 337Q4 295 60 196L80 195Q103 214 107 260L115 281Q129 312 79 294L44 313ZM280 291L306 214Q320 210 337 242L359 310L359 323Q333 312 299 289Z"/><path class="spark" fill="none" stroke="#fff4dd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M37 69l4 14 15 1-13 6 2 15-8-12-15 5 11-11-8-11 13 6z"/><image x="0" y="-385" width="770" height="770" href="assets/doodles-ink.webp"/></svg></div>
-<div class="text">
-<h2 class="tag">I colloqui</h2>
-<h3>Da dove <span class="marker">iniziamo?</span></h3>
-<p>Una cosa successa ieri, una domanda che ti accompagna da anni. Partiamo da lì per capire insieme cosa vorresti cambiare.</p>
-<div class="where">
-<div class="modes" role="group" aria-label="Dove incontrarci"><button type="button" aria-controls="milano" aria-pressed="true">A Milano</button><button type="button" aria-controls="online" aria-pressed="false">Online</button></div>
-<p id="milano">Ricevo in via Alessandro Tadino 60, a Milano. Per fissare un orario scrivimi su LinkedIn.</p>
-<p id="online" hidden>Possiamo incontrarci in videochiamata. Scrivimi su LinkedIn per scegliere insieme giorno e orario.</p>
-</div>
-<a href="https://www.linkedin.com/in/eduardo-calvanese/" class="contact" target="_blank" rel="noopener noreferrer" aria-label="Parliamone su LinkedIn, si apre in una nuova scheda"><svg viewBox="0 0 28 26" width="24" height="23" aria-hidden="true"><path fill="currentColor" d="M13.5 2C6 2 1 6.4 1 12.2c0 3.5 1.8 6.1 5.2 8L4.9 25l6.4-3c9.1 1 15.4-3.3 15.5-10C27 6.2 20.8 2 13.5 2Z"/><g fill="#24201b"><circle cx="8.3" cy="12.2" r="1.23"/><circle cx="14" cy="12.2" r="1.23"/><circle cx="19.7" cy="12.2" r="1.23"/></g></svg><span>Parliamone</span></a>
-</div>
-</div></section></main>
-<nav id="menu-links" aria-label="Sezioni" hidden>
-<a href="#chi-sono" class="draw s0"><svg class="art a0" viewBox="0 0 385 385" width="385" height="385" aria-hidden="true" focusable="false"><path fill="#fff0d0" d="M155 145Q177 125 205 148Q228 172 270 194L243 210Q286 283 265 287L252 295L205 297L188 347L93 347L128 282Q103 283 103 252Q110 218 151 229L144 185Z"/><path class="spark" fill="none" stroke="#fff4dd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M305 132l8 13 13-9-9 13 11 8-14-4-7 12 3-14-13-7 14 2z"/><image x="0" y="0" width="770" height="770" href="assets/doodles-ink.webp"/></svg><span class="caption">Chi sono</span></a>
-<a href="#come-lavoro" class="draw s1"><svg class="art a1" viewBox="0 0 385 385" width="385" height="385" aria-hidden="true" focusable="false"><path fill="#fff0d0" d="M136 112L177 96L196 111L218 97L248 100L251 127L227 128L221 160L164 161L156 130L140 130Z"/><path class="spark" fill="none" stroke="#fff4dd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M292 160q10-2 17-11m-16-5 8-12m-27 4 2-12"/><image x="-385" y="0" width="770" height="770" href="assets/doodles-ink.webp"/></svg><span class="caption">Come lavoro</span></a>
-<a href="#colloqui" class="draw s2"><svg class="art a2" viewBox="0 0 385 385" width="385" height="385" aria-hidden="true" focusable="false"><path fill="#fff0d0" d="M20 337Q4 295 60 196L80 195Q103 214 107 260L115 281Q129 312 79 294L44 313ZM280 291L306 214Q320 210 337 242L359 310L359 323Q333 312 299 289Z"/><path class="spark" fill="none" stroke="#fff4dd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M37 69l4 14 15 1-13 6 2 15-8-12-15 5 11-11-8-11 13 6z"/><image x="0" y="-385" width="770" height="770" href="assets/doodles-ink.webp"/></svg><span class="caption">I colloqui</span></a>
-<a href="studi-quaderno.html" class="draw s3"><svg class="art a3" viewBox="0 0 385 385" width="385" height="385" aria-hidden="true" focusable="false"><path fill="#fff0d0" d="M192 85C155 89 178 38 209 47C211 25 239 14 249 33C264 10 293 29 289 51C350 38 321 102 280 83C274 108 245 92 245 86Q222 108 213 85Z"/><path class="spark" fill="none" stroke="#fff4dd" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M75 91l-4-15M57 99 40 90m59-4 9-13"/><image x="-385" y="-385" width="770" height="770" href="assets/doodles-ink.webp"/></svg><span class="caption">I miei studi</span></a>
-</nav>
 </body></html>
