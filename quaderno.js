@@ -9,7 +9,6 @@
   const anchors=all('#menu-links a');
   const zone=['inizio',...sections.slice(1).map(s=>s.id)];
   const palette=sections.map(section=>getComputedStyle(section).backgroundColor);
-  const headerLink=$('.rapido');
   let active=-1, currentColor='', menuAt=0, frame;
   function arrange(){
     if(!menu.hidden)root.style.setProperty('--push',menu.offsetHeight+'px');
@@ -32,9 +31,7 @@
       if(rects[i] <= Math.max(top+8,innerHeight*.34))current=i;
       if(rects[i]<=top+1)header=i;
     }
-    const showFast=$('.center .invia').getBoundingClientRect().bottom<top && current!==sections.length-1;
     document.body.classList.toggle('lendo',scrollY>15);
-    headerLink.hidden=!showFast && menu.hidden;
     if(active!==current){
       active=current;
       anchors.forEach(a=>{
@@ -76,7 +73,10 @@
     const y=target===document.body?0:Math.max(0, target.offsetTop-bar.offsetHeight);
     window.scrollTo({top:y,behavior:instant||motion.matches?'instant':'smooth'});
     const focus=target===document.body?$('.firma'):target.querySelector('h2');
-    if(focus){focus.tabIndex=-1;focus.focus({preventScroll:true})}
+    if(focus){
+      if(focus.tagName==='H2')focus.tabIndex=-1;
+      focus.focus({preventScroll:true});
+    }
     refresh();
   }
   if(!root.classList.contains('verticale')){
