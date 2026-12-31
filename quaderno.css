@@ -218,7 +218,7 @@ footer .laccio:after{background:var(--page)}
 }
 @media(prefers-reduced-motion:reduce){.attesa .marker:before{transform:rotate(-1.5deg)}}
 
-/* La sfogliata è riservata al gesto orizzontale. La rotella non viene intercettata. */
+/* Nel quaderno orizzontale si sfoglia con il gesto laterale. */
 @media(prefers-reduced-motion:no-preference){
  ::view-transition-group(root){animation-duration:.46s}
  ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:none}
@@ -279,10 +279,26 @@ footer .laccio:after{background:var(--page)}
  :root.verticale{--binding:clamp(21px,6.6vw,32px);--band:71px}
  .verticale .quaderno{box-shadow:none}
 }
-@media(prefers-reduced-motion:no-preference){
- .verticale:not(.precedente)::view-transition-old(root),.verticale.precedente::view-transition-new(root){animation-name:su}
- @keyframes su{0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}52%{clip-path:polygon(0 0,100% 0,100% 36%,0 45%)}100%{clip-path:polygon(0 0,100% 0,100% 0,0 0)}}
+/* La piega della copertina passa sotto la rilegatura senza muovere il tavolo. */
+.verticale.apertura .cover{
+ z-index:12;pointer-events:none;will-change:clip-path;
 }
+.verticale .piega{
+ position:fixed;inset:0;z-index:13;max-width:var(--width);margin:auto;
+ overflow:hidden;pointer-events:none;
+}
+.verticale .piega i{
+ display:block;position:absolute;bottom:100%;inset-inline:-6%;
+ height:min(19svh,185px);transform:scaleY(0);transform-origin:center bottom;will-change:transform;
+ background:
+   linear-gradient(to bottom,#73301444,transparent 5%,#fff5cf50 30%,#fff6d887 48%,#ffddb13b 66%,#85412433 91%,#5423085e 99%,#fff6ccaa),
+   linear-gradient(107deg,#ffbe88,#ffad78 90%);
+ border-top:1px solid #88412055;border-bottom:1px solid #86442688;
+ box-shadow:0 2px 6px #37180933,0 16px 41px #5d300d52,0 39px 80px #52240823;
+}
+.verticale.apertura .barra{pointer-events:none}
+.verticale.apertura .barra,.verticale.apertura .ring{transition:none}
+.verticale.apertura body.lendo .barra{background-color:var(--paper-color)}
 /* La misura della copertina segue la larghezza utile del foglio, anche quando è verticale. */
 .cover{
  container-type:inline-size;display:grid;align-content:center;position:relative;isolation:isolate;
