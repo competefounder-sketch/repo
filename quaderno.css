@@ -14,7 +14,7 @@ body:after{content:'';position:fixed;inset:0;background:url(assets/grana.png);op
 .ring:before{content:'';position:absolute;inset:0;background:url(assets/rings.svg) repeat-y right center/100% auto}
 
 .center{text-align:center}
-.prof,.tag,.scorri,.laccio,.pulsante,.draw,.when{font-family:Penna,cursive;font-weight:400;line-height:1.04;letter-spacing:-.03em}
+.firma,.prof,.tag,.scorri,.laccio,.pulsante,.draw,.when{font-family:Penna,cursive;font-weight:400;line-height:1.04;letter-spacing:-.03em}
 h1,.chapter h2{font:700 1em/1 Manrope,Inter,sans-serif;letter-spacing:-.075em;padding-right:.09em}
 h1 span{display:inline-block;position:relative}
 h1 svg{color:#fff7d9;position:absolute;width:110%;max-width:none;height:.23em;left:-5%;top:97%;overflow:visible;transform:rotate(-2deg)}
@@ -30,7 +30,8 @@ h1 path{stroke-dasharray:1;stroke-width:9;animation:pencil 1.05s .2s ease-out ba
 .menu-trigger[aria-expanded=true] svg{transform:rotate(6deg)}
 @media(hover:hover) and (pointer:fine){.menu-trigger:hover svg{transform:rotate(-5deg) scale(1.09)}}
 .firma,.pulsante,.draw,.laccio{display:inline-flex;align-items:center}
-.firma{margin-right:auto;min-height:44px;line-height:1.12;font-size:clamp(19px,1.55vw,31px);letter-spacing:-.047em;font-weight:700}
+.firma,.prof{transform:rotate(-2.8deg)}
+.firma{margin-right:auto;min-height:44px;white-space:nowrap;font-size:clamp(30px,2.4vw,44px)}
 .pulsante{justify-content:center;position:relative;isolation:isolate;gap:.46em;padding:.35em .93em .45em;min-height:48px;color:#fff7e6;white-space:nowrap;font-size:clamp(28px,2.24vw,45px);transition:transform .23s,color .2s}
 .pulsante:before,.pulsante:after{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);border:2px solid var(--ink);border-radius:1.25em 1.6em 1.33em 1.43em / 1.2em 1.35em 1.4em 1.3em;transform:rotate(-.65deg);transition:background-color .22s,transform .25s}
 .pulsante:after{background:none;inset:0 2px 0 -2px;transform:rotate(.8deg);border-width:1.45px}
@@ -137,7 +138,7 @@ footer .laccio:after{background:var(--page)}
  .top{gap:0}
  .menu-trigger{margin-left:-11px}
  .menu-trigger svg{width:22px}
- .firma{font-size:clamp(15px,4.12vw,18px)}
+ .firma{font-size:clamp(18px,6.35vw,30px)}
  .top .pulsante{font-size:22px;gap:.36em;padding:.3em .68em .39em}
  .top .rapido svg{display:none}
  .scorri{font-size:27px}
@@ -217,7 +218,6 @@ footer .laccio:after{background:var(--page)}
 .verticale .ring:before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2270%22%20height%3D%2242%22%20viewBox%3D%220%200%2070%2042%22%3E%3Cg%20transform%3D%22translate(70%200)%20rotate(90)%22%3E%0A%3Ccircle%20cx%3D%2223%22%20cy%3D%2237%22%20r%3D%226%22%20fill%3D%22%23ffd7a5%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2235%22%20r%3D%226%22%20fill%3D%22%23472d1e%22%2F%3E%0A%3Cpath%20d%3D%22M-6%2039q6-10%2018-9%2010%201%2011%208%22%20stroke%3D%22%236b422d%22%20opacity%3D%22.36%22%20stroke-width%3D%225.6%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%3Cpath%20d%3D%22M-6%2036q6-10%2018-9%2010%201%2011%208%22%20stroke%3D%22%2329231e%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%3Cpath%20d%3D%22M0%2029q9-6%2017-2%22%20stroke%3D%22%23b89978%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") repeat-x center top/auto 100%}
 @media(min-width:761px){
  .verticale{--edge:calc(var(--book) * .058)}
- .verticale .firma{font-size:19px}
  .verticale .top .pulsante{font-size:24px}
  .verticale .pulsante{font-size:clamp(28px,3.4svh,35px)}
  .verticale .scorri,.verticale .laccio{font-size:28px}
@@ -257,7 +257,7 @@ footer .laccio:after{background:var(--page)}
 .center{min-width:0}
 .pensieri{width:min(14svh,24cqw,180px);margin:0 auto clamp(6px,1.15svh,18px);transform:rotate(-6deg)}
 .pensieri svg{width:100%}
-.prof{font-size:clamp(28px,min(3.2vw,4.35svh),58px);transform:rotate(-2.8deg);margin:0 auto .45em}
+.prof{font-size:clamp(28px,min(3.2vw,4.35svh),58px);margin:0 auto .45em}
 h1{font-size:min(10.3cqw,10.05svh,144px);line-height:1.027;letter-spacing:-.06em}
 .promessa{font-size:clamp(17px,min(1.62vw,2.38svh),30px);line-height:1.41;letter-spacing:-.032em;text-wrap:balance;margin:clamp(25px,4.35svh,62px) auto 1.15em;max-width:35em}
 .promessa p+p{margin-top:.36em;font-size:max(16px,.89em)}
@@ -382,5 +382,4 @@ footer .line{font-weight:700}
 
 @media(max-width:350px){
  :root:not(.verticale) .barra{padding-inline:calc(var(--rail) + 11px) 11px}
- :root:not(.verticale) .firma{font-size:14px}
 }
