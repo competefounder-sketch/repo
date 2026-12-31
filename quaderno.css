@@ -278,7 +278,10 @@ section .layout>*{min-width:0}
 #contatti{position:absolute;inset:0 auto auto 0}
 .primo .layout{align-items:start}
 .primo .text{max-width:none}
-.primo .pulsante{display:flex;width:fit-content;margin:1.28em auto 0}
+.invito{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(7px,2.1%,16px);margin-top:1.85em}
+.invito .freccia{width:min(100%,5.5em);height:auto;fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.invito .freccia:first-child{justify-self:end}
+.invito .freccia path{vector-effect:non-scaling-stroke;stroke-width:clamp(1.9px,.14em,3.4px)}
 .primo .pulsante:disabled{opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
 /* Il titolo resta raggiungibile da tastiera senza un riquadro a tutta larghezza. */
 #titolo-colloqui:focus{outline:none}
