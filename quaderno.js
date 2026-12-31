@@ -3,13 +3,12 @@
   const root=document.documentElement;
   const $=s=>document.querySelector(s);
   const all=s=>[...document.querySelectorAll(s)];
-  const mobile=matchMedia('(max-width:760px)');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const button=$('.menu-trigger'), menu=$('#menu-links'), bar=$('.barra');
   const sections=all('main section');
   const anchors=all('#menu-links a');
   const zone=['inizio',...sections.slice(1).map(s=>s.id)];
-  const palette=['#ffba86','#ffebbb','#fff6e3','#fff6e3','#ffebbb'];
+  const palette=sections.map(section=>getComputedStyle(section).backgroundColor);
   const headerLink=$('.rapido');
   let active=-1, currentColor='', menuAt=0, frame;
   function arrange(){
@@ -20,21 +19,22 @@
     button.setAttribute('aria-expanded',String(open));
     if(open){menuAt=scrollY;arrange()}
     document.body.classList.toggle('aperto',open);
+    refresh();
     if(focus)button.focus({preventScroll:true});
   }
   function update(){
     frame=0;
     if(!menu.hidden && Math.abs(scrollY-menuAt)>20)toggle(false);
     const top=$('.top').getBoundingClientRect().bottom;
-    const rects=sections.map(s=>s.getBoundingClientRect());
+    const rects=sections.map(s=>s.offsetTop-scrollY);
     let current=0,header=0;
     for(let i=1;i<rects.length;i++){
-      if(rects[i].top <= Math.max(top+8,innerHeight*.34))current=i;
-      if(rects[i].top<=top+1)header=i;
+      if(rects[i] <= Math.max(top+8,innerHeight*.34))current=i;
+      if(rects[i]<=top+1)header=i;
     }
     const showFast=$('.center .invia').getBoundingClientRect().bottom<top && current!==sections.length-1;
     document.body.classList.toggle('lendo',scrollY>15);
-    headerLink.hidden=!showFast;
+    headerLink.hidden=!showFast && menu.hidden;
     if(active!==current){
       active=current;
       anchors.forEach(a=>{
@@ -112,19 +112,29 @@
     if(Math.abs(dx)>58 && Math.abs(dx)>2*Math.abs(dy))turn(Math.sign(dx));
   },{passive:true});
   main.addEventListener('touchcancel',()=>{start=null},{passive:true});
-  const scenes=all('[data-scene]'), ideas=all('.questions details');
-  ideas.forEach((detail,i)=>{
-    detail.ontoggle=()=>{
-      if(detail.open){
-        ideas.forEach(other=>{if(other!==detail)other.open=false});
-        scenes.forEach((s,j)=>s.classList.toggle('active',i===j));
-        if(document.activeElement===detail.querySelector('summary') && (mobile.matches || root.classList.contains('verticale')) && detail.getBoundingClientRect().top<bar.offsetHeight-3){
-          detail.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
+  const scenes=all('[data-scene]');
+  all('.questions').forEach(group=>{
+    const ideas=[...group.querySelectorAll('details')];
+    ideas.forEach((detail,i)=>{
+      detail.addEventListener('toggle',()=>{
+        if(detail.open){
+          ideas.forEach(other=>{if(other!==detail)other.open=false});
+          if(group.closest('#ambiti')){
+            scenes.forEach((s,j)=>s.classList.toggle('active',i===j));
+          }
+          if(document.activeElement===detail.querySelector('summary') &&
+              detail.getBoundingClientRect().top<bar.offsetHeight){
+            detail.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
+          }
         }
-      }
-      refresh();
-    };
+        refresh();
+      });
+    });
   });
+  if('ResizeObserver' in window){
+    const resize=new ResizeObserver(refresh);
+    sections.forEach(section=>resize.observe(section));
+  }
   const modes=all('.modes button');
   const message=$('#messaggio'), copy=$('#copia'), feedback=$('#feedback'), normal=feedback.textContent;
   let timer;
@@ -137,9 +147,8 @@
     reset();
     modes.forEach(other=>{
       other.setAttribute('aria-pressed',String(b===other));
-      document.getElementById(other.getAttribute('aria-controls')).hidden=b!==other;
     });
-    message.textContent='Buongiorno Eduardo, vorrei fissare un primo colloquio '+(b===modes[0]?'a Milano':'online')+'. Quando sarebbe disponibile?';
+    message.textContent='Buongiorno Eduardo, vorrei fissare un primo colloquio '+b.dataset.modo+'. Quando sarebbe disponibile?';
   });
   copy.addEventListener('click',async()=>{
     reset();
