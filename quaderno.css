@@ -98,8 +98,6 @@ details[open] .cross:after{transform:none}
 .vignette .art{width:100%}
 .mobile-pic{display:none}
 @keyframes note{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.conversation{background:var(--peach);border-radius:49% 51% 47% 53% / 51% 48% 52% 49%;width:94%;padding:5.5% 5.5% 9%;transform:rotate(-3deg)}
-.conversation .art{width:100%}
 
 .approccio,.bio,.studi,.faq{--grid:#80442c0b}
 .bio{padding-bottom:clamp(55px,6.6vw,124px)}
@@ -119,7 +117,6 @@ details[open] .cross:after{transform:none}
 .when{font-size:clamp(22px,1.9vw,35px);color:var(--accent);white-space:nowrap;text-align:right}
 .degree{text-wrap:pretty}
 .studi small{display:block;font:400 clamp(14px,1vw,19px)/1.25 Inter,sans-serif;letter-spacing:-.017em;color:#60452f;margin-top:.34em}
-.conversation{margin:auto}
 footer{background:var(--peach);display:flex;align-items:center;justify-content:space-between;min-height:var(--foot);gap:14px;padding:12px var(--edge) 12px calc(var(--rail) + var(--edge));font-weight:700;font-size:clamp(16px,1.2vw,24px)}
 footer .laccio{white-space:nowrap}
 footer .laccio:after{background:var(--page)}
@@ -139,8 +136,9 @@ footer .laccio:after{background:var(--page)}
  .menu-trigger{margin-left:-11px}
  .menu-trigger svg{width:22px}
  .firma{font-size:clamp(18px,6.35vw,30px)}
- .top .pulsante{font-size:22px;gap:.36em;padding:.3em .68em .39em}
- .top .rapido svg{display:none}
+ .top .pulsante{font-size:clamp(18px,5.25vw,22px);gap:.3em;padding:.3em .56em .39em;margin-left:8px}
+ .top .rapido svg{width:1em;height:auto}
+ :root:not(.verticale) .firma{font-size:clamp(18px,6.07vw,30px)}
  .scorri{font-size:27px}
  .pulsante{font-size:27px;min-height:51px}
  .chapter{padding-block:clamp(50px,12vw,80px)}
@@ -167,7 +165,6 @@ footer .laccio:after{background:var(--page)}
  .studi li{padding:.78em 0;font-size:clamp(16px,4.1vw,20px)}
  .studi li:after{width:8px;height:8px}
  .when{font-size:clamp(17px,4.45vw,22px)}
- .conversation{width:min(54%,200px);padding:3% 3% 5%}
  footer{font-size:14px}
  footer .laccio{font-size:22px}
 }
@@ -176,7 +173,6 @@ footer .laccio:after{background:var(--page)}
 }
 @media(max-width:386px){
  :root{--edge:4.4vw}
- .top .pulsante{font-size:20px;padding-inline:.65em;margin-left:6px}
  .studi ol{--gap:21px;--data:70px}
  .chapter .text{font-size:16px}
  footer{font-size:13px}
@@ -184,7 +180,7 @@ footer .laccio:after{background:var(--page)}
 }
 @media(max-height:570px) and (orientation:landscape){
  :root{--band:57px;--rail:20px}
- .center .pulsante,.top .pulsante{font-size:22px;min-height:42px}
+ .center .pulsante{font-size:22px;min-height:42px}
  .scorri{font-size:23px;bottom:12px}
  .draw{min-height:39px;font-size:22px}
 }
@@ -280,7 +276,11 @@ section .layout>*{min-width:0}
 .primo{background-color:var(--gold)}
 /* Anche i vecchi link ai contatti aprono il primo colloquio. */
 #contatti{position:absolute;inset:0 auto auto 0}
+.primo .layout{align-items:start}
 .primo .text{max-width:none}
+/* Il titolo resta raggiungibile da tastiera senza un riquadro a tutta larghezza. */
+#titolo-colloqui:focus{outline:none}
+#titolo-colloqui:focus-visible .marker:before{background:#ef905a}
 .primo h2{font-size:clamp(42px,4.76vw,87px)}
 .sedi{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;margin:1.5em 0;border-block:1.4px dashed #63381288;padding-block:1.3em}
 .sedi h3{margin:0 0 .36em;font:400 clamp(27px,2.25vw,42px)/1 Penna,cursive;letter-spacing:-.03em;color:var(--accent)}
@@ -305,9 +305,7 @@ footer .line{font-weight:700}
  .verticale .studi .intro{display:flex;align-items:center;gap:10px}
  .verticale .studi .intro h2{font-size:min(7.7svh,53px)}
  .verticale .scala{margin:0;width:25%;flex-shrink:0}
- .verticale .primo .layout{gap:0;position:relative}
- .verticale .primo h2{font-size:min(6.6svh,53px);max-width:79%;min-height:1.75em;display:flex;flex-direction:column;align-items:start}
- .verticale .conversation{position:absolute;top:-.74em;right:0;width:22%;padding:1.5%}
+ .verticale .primo h2{font-size:clamp(44px,6.6svh,53px)}
  .verticale .faq summary{font-size:clamp(20px,2.45svh,26px)}
  .verticale footer{font-size:15px;display:grid;grid-template-columns:1fr 1fr;justify-items:start}
  .verticale .chapter .tag{margin-block:0 .4em}
@@ -340,9 +338,7 @@ footer .line{font-weight:700}
  .approccio .layout{gap:18px}
  .studi .scala{display:none}
  .studi .layout{gap:16px}
- .primo .layout{position:relative;gap:0}
- .primo .conversation{top:-.75em;right:0;width:23%;padding:1.7%;position:absolute}
- .primo h2{display:flex;flex-direction:column;align-items:start;width:75%}
+ .primo h2{font-size:clamp(31px,10.15vw,56px)}
  .sedi{grid-template-columns:1fr;gap:1.2em;margin:1.3em 0;padding-block:1.15em}
  .sedi h3{font-size:29px}
  .faq summary{font-size:clamp(18px,4.7vw,22px)}
@@ -373,7 +369,8 @@ footer .line{font-weight:700}
  .scorri{bottom:4px}
 }
 @media(max-width:360px){
- .top .pulsante{font-size:19px;padding-inline:.6em}
+ .top .pulsante{padding-inline:.5em;margin-left:6px}
+ .firma,:root:not(.verticale) .firma{font-size:clamp(17px,5.86vw,21px)}
  .studi .intro h2{font-size:9.55vw}
  .studi li{overflow-wrap:anywhere}
  .studi ol{--data:64px;--gap:19px}
