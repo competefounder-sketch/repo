@@ -99,7 +99,7 @@ details[open] .cross:after{transform:none}
 .mobile-pic{display:none}
 @keyframes note{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 
-.approccio,.bio,.studi,.faq{--grid:#80442c0b}
+.approccio,.bio,.studi,.primo,.faq{--grid:#80442c0b}
 .bio{padding-bottom:clamp(55px,6.6vw,124px)}
 .bio .text{max-width:none}
 .bio h2{font-size:clamp(40px,5.45vw,94px)}
