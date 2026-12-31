@@ -2,13 +2,13 @@
  --ink:#221e1a;--peach:#ffba86;--page:#fff6e3;--accent:#a33810;--gold:#ffebbb;
  --grid:rgba(143,62,18,.103);--rail:clamp(24px,3vw,60px);--edge:clamp(27px,4.4vw,112px);
  --band:clamp(80px,11svh,118px);--top:calc(var(--band) + env(safe-area-inset-top,0px));
- --foot:clamp(65px,9svh,100px);--width:100%;--binding:0px;
+ --foot:clamp(65px,9svh,100px);--binding:0px;
  --paper-color:var(--peach);--step:clamp(25px,2.52vw,46px);
  scroll-padding-top:var(--top);scrollbar-width:thin;scrollbar-color:#ad6d45 var(--peach);scroll-behavior:smooth;
 }
 body{background:var(--page);line-height:1.55;letter-spacing:-.03em}
 body:after{content:'';position:fixed;inset:0;background:url(assets/grana.png);opacity:.09;transform:translateZ(0);pointer-events:none;z-index:30}
-.quaderno{position:relative;max-width:var(--width);margin:auto}
+.quaderno{position:relative}
 .grid{background-color:var(--page);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(to right,var(--grid) 1px,transparent 1px);background-size:var(--step) var(--step);background-position:50% 0}
 .ring{position:fixed;pointer-events:none;z-index:18;inset:0 auto 0 0;width:var(--rail);background:linear-gradient(90deg,#80330733,transparent 25%,#ffedcd11 78%,#a346121a 96%,#ffeabe77);border-right:1px solid #88330044}
 .ring:before{content:'';position:absolute;inset:0;background:url(assets/rings.svg) repeat-y right center/100% auto}
@@ -23,7 +23,7 @@ h1 path{stroke-dasharray:1;stroke-width:9;animation:pencil 1.05s .2s ease-out ba
 .scorri{display:flex;align-items:center;gap:.45em;position:absolute;bottom:calc(2.4svh + var(--safe));right:var(--edge);font-size:clamp(29px,2.3vw,44px);transform:rotate(-4deg);min-height:44px}
 .scorri svg{height:1.14em;width:.8em;animation:indica 2.6s ease infinite}
 @keyframes indica{0%,55%,100%{transform:none}68%{transform:translateY(6px)}80%{transform:translateY(1px)}90%{transform:translateY(4px)}}
-.barra{position:fixed;inset:0 0 auto;z-index:15;max-width:var(--width);margin:auto;padding:calc(env(safe-area-inset-top,0px) + var(--binding)) var(--edge) 0 calc(var(--rail) + var(--edge));background-color:transparent;transition:background-color .22s}
+.barra{position:fixed;inset:0 0 auto;z-index:15;padding:calc(env(safe-area-inset-top,0px) + var(--binding)) var(--edge) 0 calc(var(--rail) + var(--edge));background-color:transparent;transition:background-color .22s}
 .top{display:flex;align-items:center;height:var(--band);gap:clamp(4px,.45vw,12px)}
 .menu-trigger{display:grid;place-items:center;flex:none;width:2.2em;min-width:44px;min-height:44px;margin-left:-.46em;font-size:clamp(20px,1.55vw,31px);border-radius:50%}
 .menu-trigger svg{width:1.28em;height:auto;transition:transform .2s}
@@ -206,14 +206,13 @@ footer .laccio:after{background:var(--page)}
 :root.verticale{
  --rail:0px;--binding:clamp(26px,4.4svh,46px);--band:clamp(72px,9svh,100px);
  --top:calc(var(--binding) + var(--band) + env(safe-area-inset-top,0px));
- --book:clamp(680px,82svh,960px);--width:min(100%,var(--book));--step:clamp(24px,3.35svh,36px)
+ --book:clamp(680px,82svh,960px);--step:clamp(24px,3.35svh,36px)
 }
-.verticale body{background-color:#dbb592;background-image:linear-gradient(112deg,#fff1d255,transparent 58%,#91573318),url(assets/grana.png);background-blend-mode:normal,soft-light}
-.verticale .quaderno{background:var(--page);box-shadow:2px 0 #fae1bf,4px 0 #b88d6c,7px 0 #fce4c5,9px 0 #cfa984,12px 0 #ffeac4,14px 0 #c19b7c,19px 2px 24px #57210933,27px 5px 58px #62311422,-3px 0 9px #57210916}
-.verticale .ring{inset:0 0 auto;margin:auto;width:var(--width);height:var(--binding);background:linear-gradient(180deg,#80330733,transparent 27%,#ffedcd11 80%,#a346121a 96%,#ffeabe77),var(--paper-color);border:0;border-bottom:1px solid #88330044}
+.verticale .ring{inset:0 0 auto;width:auto;height:var(--binding);background:linear-gradient(180deg,#80330733,transparent 27%,#ffedcd11 80%,#a346121a 96%,#ffeabe77),var(--paper-color);border:0;border-bottom:1px solid #88330044}
 .verticale .ring:before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2270%22%20height%3D%2242%22%20viewBox%3D%220%200%2070%2042%22%3E%3Cg%20transform%3D%22translate(70%200)%20rotate(90)%22%3E%0A%3Ccircle%20cx%3D%2223%22%20cy%3D%2237%22%20r%3D%226%22%20fill%3D%22%23ffd7a5%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2235%22%20r%3D%226%22%20fill%3D%22%23472d1e%22%2F%3E%0A%3Cpath%20d%3D%22M-6%2039q6-10%2018-9%2010%201%2011%208%22%20stroke%3D%22%236b422d%22%20opacity%3D%22.36%22%20stroke-width%3D%225.6%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%3Cpath%20d%3D%22M-6%2036q6-10%2018-9%2010%201%2011%208%22%20stroke%3D%22%2329231e%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%3Cpath%20d%3D%22M0%2029q9-6%2017-2%22%20stroke%3D%22%23b89978%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") repeat-x center top/auto 100%}
 @media(min-width:761px){
- .verticale{--edge:calc(var(--book) * .058)}
+ /* Il foglio occupa tutto lo schermo. Solo i contenuti mantengono i margini del quaderno. */
+ .verticale{--edge:calc(max(0px, (100% - var(--book)) / 2) + var(--book) * .058)}
  .verticale .top .pulsante{font-size:24px}
  .verticale .pulsante{font-size:clamp(28px,3.4svh,35px)}
  .verticale .scorri,.verticale .laccio{font-size:28px}
@@ -242,7 +241,6 @@ footer .laccio:after{background:var(--page)}
 }
 @media(max-width:760px){
  :root.verticale{--binding:clamp(21px,6.6vw,32px);--band:71px}
- .verticale .quaderno{box-shadow:none}
 }
 /* La misura della copertina segue la larghezza utile del foglio, anche quando è verticale. */
 .cover{
