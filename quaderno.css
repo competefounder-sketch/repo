@@ -39,7 +39,6 @@ h1 path{stroke-dasharray:1;stroke-width:9;animation:pencil 1.05s .2s ease-out ba
 .top .pulsante{flex:none;margin-left:10px;font-size:clamp(24px,1.84vw,36px);min-height:44px;padding:.29em .86em .38em}
 .menu-trigger[aria-expanded="false"] path:last-child,.menu-trigger[aria-expanded="true"] path:first-child{display:none}
 .lendo .barra,.aperto .barra{background-color:var(--paper-color)}
-.lendo .barra:after,.aperto .barra:after{content:"";position:absolute;bottom:0;left:var(--rail);right:0;border-bottom:1px solid #39281940}
 #menu-links{display:grid;justify-items:start;gap:2px;max-height:calc(100dvh - var(--top));overflow:auto;padding:5px 5px 23px}
 .draw{gap:.47em;font-size:clamp(24px,2vw,34px);min-height:clamp(44px,5.25svh,66px);animation:note .23s ease backwards}
 .draw:nth-child(2){animation-delay:28ms}.draw:nth-child(3){animation-delay:56ms}.draw:nth-child(4){animation-delay:84ms}
