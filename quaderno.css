@@ -9,7 +9,9 @@
 body{background:var(--page);line-height:1.55;letter-spacing:-.03em}
 body:after{content:'';position:fixed;inset:0;background:url(assets/grana.png);opacity:.09;transform:translateZ(0);pointer-events:none;z-index:30}
 .quaderno{position:relative}
-.grid{background-color:var(--page);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(to right,var(--grid) 1px,transparent 1px);background-size:var(--step) var(--step);background-position:50% 0}
+/* Tutte le sezioni usano lo stesso foglio. In cima, la barra trasparente lascia vedere la copertina. */
+main > section{background-color:var(--page)}
+main > section,footer,.lendo .barra,.aperto .barra{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(to right,var(--grid) 1px,transparent 1px);background-size:var(--step) var(--step);background-position:50% 0}
 .ring{position:fixed;pointer-events:none;z-index:18;inset:0 auto 0 0;width:var(--rail);background:linear-gradient(90deg,#80330733,transparent 25%,#ffedcd11 78%,#a346121a 96%,#ffeabe77);border-right:1px solid #88330044}
 .ring:before{content:'';position:absolute;inset:0;background:url(assets/rings.svg) repeat-y right center/100% auto}
 
@@ -79,7 +81,7 @@ main{transition:transform .3s ease}
 .snapshot:before{content:"";position:absolute;left:12%;width:70%;height:15%;background:#eeb776ae url(assets/grana.png);background-blend-mode:soft-light;z-index:1;top:-7%;transform:rotate(-11deg);clip-path:polygon(0 3%,97% 0,100% 15%,98% 26%,100% 34%,97% 54%,99% 77%,97% 100%,0 96%,2% 80%,0 54%,2% 30%)}
 .flash{width:20%;position:absolute;top:14%;left:45%}
 
-.method{background:var(--gold);background-image:repeating-linear-gradient(0deg,#77461d12 0 1px,transparent 1px 37px);border-block:1px solid #a9502125}
+.method{background-color:var(--gold);border-block:1px solid #a9502125}
 .method .layout{grid-template-columns:54% 40%}
 .questions{border-bottom:1px solid #25170d77;max-width:34em}
 details{border-top:1px solid #25170d77}
@@ -99,7 +101,7 @@ details[open] .cross:after{transform:none}
 .mobile-pic{display:none}
 @keyframes note{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 
-.approccio,.bio,.studi,.primo,.faq{--grid:#80442c0b}
+.chapter,body:not([data-zona=inizio]) .barra{--grid:#80442c0b}
 .bio{padding-bottom:clamp(55px,6.6vw,124px)}
 .bio .text{max-width:none}
 .bio h2{font-size:clamp(40px,5.45vw,94px)}
@@ -117,7 +119,7 @@ details[open] .cross:after{transform:none}
 .when{font-size:clamp(22px,1.9vw,35px);color:var(--accent);white-space:nowrap;text-align:right}
 .degree{text-wrap:pretty}
 .studi small{display:block;font:400 clamp(14px,1vw,19px)/1.25 Inter,sans-serif;letter-spacing:-.017em;color:#60452f;margin-top:.34em}
-footer{background:var(--peach);display:flex;align-items:center;justify-content:space-between;min-height:var(--foot);gap:14px;padding:12px var(--edge) 12px calc(var(--rail) + var(--edge));font-weight:700;font-size:clamp(16px,1.2vw,24px)}
+footer{background-color:var(--peach);display:flex;align-items:center;justify-content:space-between;min-height:var(--foot);gap:14px;padding:12px var(--edge) 12px calc(var(--rail) + var(--edge));font-weight:700;font-size:clamp(16px,1.2vw,24px)}
 footer .laccio{white-space:nowrap}
 footer .laccio:after{background:var(--page)}
 @media(max-width:980px){
@@ -208,7 +210,7 @@ footer .laccio:after{background:var(--page)}
  --top:calc(var(--binding) + var(--band) + env(safe-area-inset-top,0px));
  --book:clamp(680px,82svh,960px);--step:clamp(24px,3.35svh,36px)
 }
-.verticale .ring{inset:0 0 auto;width:auto;height:var(--binding);background:linear-gradient(180deg,#80330733,transparent 27%,#ffedcd11 80%,#a346121a 96%,#ffeabe77),var(--paper-color);border:0;border-bottom:1px solid #88330044}
+.verticale .ring{inset:0 0 auto;width:auto;height:var(--binding);background:linear-gradient(180deg,#80330733,transparent 27%,#ffedcd11 80%,#a346121a 96%,#ffeabe77);border:0;border-bottom:1px solid #88330044}
 .verticale .ring:before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2270%22%20height%3D%2242%22%20viewBox%3D%220%200%2070%2042%22%3E%3Cg%20transform%3D%22translate(70%200)%20rotate(90)%22%3E%0A%3Ccircle%20cx%3D%2223%22%20cy%3D%2237%22%20r%3D%226%22%20fill%3D%22%23ffd7a5%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2235%22%20r%3D%226%22%20fill%3D%22%23472d1e%22%2F%3E%0A%3Cpath%20d%3D%22M-6%2039q6-10%2018-9%2010%201%2011%208%22%20stroke%3D%22%236b422d%22%20opacity%3D%22.36%22%20stroke-width%3D%225.6%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%3Cpath%20d%3D%22M-6%2036q6-10%2018-9%2010%201%2011%208%22%20stroke%3D%22%2329231e%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%3Cpath%20d%3D%22M0%2029q9-6%2017-2%22%20stroke%3D%22%23b89978%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") repeat-x center top/auto 100%}
 @media(min-width:761px){
  /* Il foglio occupa tutto lo schermo. Solo i contenuti mantengono i margini del quaderno. */
