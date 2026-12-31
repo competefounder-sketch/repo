@@ -136,35 +136,6 @@
     const resize=new ResizeObserver(refresh);
     sections.forEach(section=>resize.observe(section));
   }
-  const modes=all('.modes button');
-  const message=$('#messaggio'), copy=$('#copia'), feedback=$('#feedback'), normal=feedback.textContent;
-  let timer;
-  function reset(){
-    clearTimeout(timer);
-    copy.lastElementChild.textContent='Copia';
-    feedback.textContent=normal;
-  }
-  modes.forEach(b=>b.onclick=()=>{
-    reset();
-    modes.forEach(other=>{
-      other.setAttribute('aria-pressed',String(b===other));
-    });
-    message.textContent='Buongiorno Eduardo, vorrei fissare un primo colloquio '+b.dataset.modo+'. Quando sarebbe disponibile?';
-  });
-  copy.addEventListener('click',async()=>{
-    reset();
-    let done=false;
-    try{await navigator.clipboard.writeText(message.textContent);done=true}
-    catch{
-      const range=document.createRange(),selection=window.getSelection();
-      range.selectNodeContents(message);selection.removeAllRanges();selection.addRange(range);
-      try{done=document.execCommand('copy')}catch{}
-      if(done)selection.removeAllRanges();
-    }
-    if(done)copy.lastElementChild.textContent='Copiato';
-    feedback.textContent=done?'Testo copiato. Puoi incollarlo in un messaggio su LinkedIn.':'Seleziona il testo e copialo per incollarlo su LinkedIn.';
-    timer=setTimeout(reset,7000);
-  });
   if('IntersectionObserver' in window && !motion.matches){
     const io=new IntersectionObserver(items=>items.forEach(item=>{
       if(item.isIntersecting){
