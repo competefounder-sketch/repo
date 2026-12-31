@@ -53,10 +53,10 @@ main{transition:transform .3s ease}
 .laccio{font-size:clamp(26px,2.1vw,38px);padding:.22em 0;min-height:44px}
 .laccio:after{bottom:.23em;transform:rotate(-2deg)}
 @media(hover:hover) and (pointer:fine){
- .pulsante:hover{transform:rotate(-2deg) translateY(-2px);color:var(--ink)}
- .pulsante:hover:before{background:var(--page);transform:rotate(-1.3deg)}
- .pulsante:hover:after{transform:rotate(1.7deg)}
- .pulsante:hover svg{transform:rotate(-8deg) scale(1.07);color:var(--ink)}
+ .pulsante:not(:disabled):hover{transform:rotate(-2deg) translateY(-2px);color:var(--ink)}
+ .pulsante:not(:disabled):hover:before{background:var(--page);transform:rotate(-1.3deg)}
+ .pulsante:not(:disabled):hover:after{transform:rotate(1.7deg)}
+ .pulsante:not(:disabled):hover svg{transform:rotate(-8deg) scale(1.07);color:var(--ink)}
  .draw:hover .art{transform:rotate(-6deg)}
  .draw:hover span:after{transform:rotate(-2deg)}
  .laccio:hover:after{transform:rotate(-1deg) scaleY(1.8)}
@@ -278,14 +278,12 @@ section .layout>*{min-width:0}
 #contatti{position:absolute;inset:0 auto auto 0}
 .primo .layout{align-items:start}
 .primo .text{max-width:none}
+.primo .pulsante{display:flex;width:fit-content;margin:1.28em auto 0}
+.primo .pulsante:disabled{opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
 /* Il titolo resta raggiungibile da tastiera senza un riquadro a tutta larghezza. */
 #titolo-colloqui:focus{outline:none}
 #titolo-colloqui:focus-visible .marker:before{background:#ef905a}
 .primo h2{font-size:clamp(42px,4.76vw,87px)}
-.sedi{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;margin:1.5em 0;border-block:1.4px dashed #63381288;padding-block:1.3em}
-.sedi h3{margin:0 0 .36em;font:400 clamp(27px,2.25vw,42px)/1 Penna,cursive;letter-spacing:-.03em;color:var(--accent)}
-.sedi p{font-size:max(16px,.92em);line-height:1.45;text-wrap:pretty}
-.primo .sedi{margin-bottom:0}
 .faq .layout{align-items:start;grid-template-columns:37% 57%}
 .faq .questions{max-width:none}
 .faq .answer{display:block}
@@ -311,8 +309,7 @@ footer .line{font-weight:700}
  .verticale .chapter .tag{margin-block:0 .4em}
 }
 @media(min-width:761px) and (max-width:980px){
- .sedi{grid-template-columns:1fr;gap:1em}
- .method .pulsante,.bio .pulsante{font-size:25px}
+ .method .pulsante,.bio .pulsante,.primo .pulsante{font-size:25px}
  footer{display:grid;grid-template-columns:1fr 1fr;justify-items:start}
 }
 @media(max-height:700px) and (min-width:761px){
@@ -339,8 +336,6 @@ footer .line{font-weight:700}
  .studi .scala{display:none}
  .studi .layout{gap:16px}
  .primo h2{font-size:clamp(31px,10.15vw,56px)}
- .sedi{grid-template-columns:1fr;gap:1.2em;margin:1.3em 0;padding-block:1.15em}
- .sedi h3{font-size:29px}
  .faq summary{font-size:clamp(18px,4.7vw,22px)}
  footer{display:grid;grid-template-columns:1fr auto;justify-items:start;font-size:14px}
  footer div{grid-column:span 2}
