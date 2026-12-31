@@ -30,7 +30,7 @@ h1 path{stroke-dasharray:1;stroke-width:9;animation:pencil 1.05s .2s ease-out ba
 .menu-trigger[aria-expanded=true] svg{transform:rotate(6deg)}
 @media(hover:hover) and (pointer:fine){.menu-trigger:hover svg{transform:rotate(-5deg) scale(1.09)}}
 .firma,.pulsante,.draw,.laccio{display:inline-flex;align-items:center}
-.firma,.prof{transform:rotate(-2.8deg)}
+.prof{transform:rotate(-2.8deg)}
 .firma{margin-right:auto;min-height:44px;white-space:nowrap;font-size:clamp(30px,2.4vw,44px)}
 .pulsante{justify-content:center;position:relative;isolation:isolate;gap:.46em;padding:.35em .93em .45em;min-height:48px;color:#fff7e6;white-space:nowrap;font-size:clamp(28px,2.24vw,45px);transition:transform .23s,color .2s}
 .pulsante:before,.pulsante:after{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);border:2px solid var(--ink);border-radius:1.25em 1.6em 1.33em 1.43em / 1.2em 1.35em 1.4em 1.3em;transform:rotate(-.65deg);transition:background-color .22s,transform .25s}
